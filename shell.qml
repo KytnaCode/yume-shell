@@ -1,3 +1,6 @@
 import Quickshell
+import qs.variants.cake as Cake
 
-ShellRoot {}
+ShellRoot {
+    Cake.Main {}
+}
