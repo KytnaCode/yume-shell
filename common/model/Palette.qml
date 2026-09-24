@@ -1,6 +1,8 @@
 import QtQuick
 
 QtObject {
-    property color base
-    property color mantle
+    virtual property color base
+    virtual property color mantle
+    virtual property color primary
+    virtual property color surface0
 }
