@@ -3,6 +3,7 @@ import qs.common.model
 
 Palette {
     base: alabasterPink
+    mantle: whiteRoseDust
 
     // Pinks
     readonly property color cottonCandy: "#FFE2F2"
