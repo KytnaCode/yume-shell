@@ -27,7 +27,7 @@ Rectangle {
     anchors.fill: parent
 
     radius: height / 2
-    color: palette.base
+    color: palette.mantle
 
     implicitWidth: 180
 

@@ -22,7 +22,7 @@ PanelWindow { // qmllint disable uncreatable-type
 
     implicitHeight: 30
 
-    color: palette.mantle
+    color: palette.base
 
     anchors {
         left: true

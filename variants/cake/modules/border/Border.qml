@@ -57,7 +57,7 @@ PanelWindow { // qmllint disable uncreatable-type
 
     Rectangle {
         anchors.fill: parent
-        color: root.palette.mantle
+        color: root.palette.base
 
         layer.enabled: true
         layer.effect: MultiEffect {
