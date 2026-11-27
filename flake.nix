@@ -5,7 +5,7 @@
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
 
     quickshell = {
-      url = "github:quickshell-mirror/quickshell?ref=v0.3.1";
+      url = "github:quickshell-mirror/quickshell?ref=v0.3.2";
 
       inputs.nixpkgs.follows = "nixpkgs";
     };
@@ -23,15 +23,26 @@
       );
   in {
     devShells = eachSystem (system: pkgs: {
-      default = pkgs.mkShellNoCC {
-        buildInputs =
-          (with pkgs; [
-            gnumake
-          ])
-          ++ [
-            quickshell.packages.${system}.default
+      default = let
+        qtEnv = with pkgs.qt6;
+          env "qt-custom-${qtbase.version}" [
+            qtdeclarative
+            qt5compat
+            qtsvg
+            qtpositioning
+            qtbase
           ];
-      };
+      in
+        pkgs.mkShellNoCC {
+          buildInputs =
+            (with pkgs; [
+              gnumake
+            ])
+            ++ [
+              qtEnv
+              quickshell.packages.${system}.default
+            ];
+        };
     });
   };
 }
