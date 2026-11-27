@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
+import Quickshell.Hyprland
 import qs.common.services
 import qs.common.model
 import qs.variants.cake.palettes
@@ -32,12 +33,10 @@ Rectangle {
     implicitWidth: 180
 
     function getWsSize() {
-        return (root.implicitWidth - root.margin * 2) / root.workspaces.length - row.spacing - 5;
+        return (root.implicitWidth - root.margin * 2) / root.workspaces.length - row.spacing;
     }
 
     Item {
-        anchors.centerIn: parent
-
         anchors.fill: parent
         anchors.leftMargin: root.margin
         anchors.rightMargin: root.margin
@@ -48,33 +47,42 @@ Rectangle {
             anchors.fill: parent
 
             Repeater {
-                model: HyprlandService.workspaces
+                model: Hyprland.workspaces.values
 
                 delegate: Rectangle {
-                    required property Workspace modelData
+                    id: ws
 
-                    color: modelData.focused ? root.palette.primary : root.palette.surface0
+                    required property HyprlandWorkspace modelData
+
+                    property bool focused: modelData.focused
+
+                    color: focused ? root.palette.primaryLight : root.palette.surface0
 
                     radius: Layout.preferredHeight / 2
 
-                    Layout.alignment: Qt.AlignCenter
-                    Layout.preferredWidth: root.getWsSize()
-                    Layout.preferredHeight: Layout.preferredWidth
+                    Behavior on Layout.preferredWidth {
+                        NumberAnimation {
+                            duration: 100
+                            easing: Easing.OutInSine
+                        }
+                    }
 
-                    Rectangle {
+                    MouseArea {
                         anchors.centerIn: parent
 
-                        z: -1
+                        width: root.getWsSize()
+                        height: root.getWsSize()
 
-                        color: root.palette.surface0
-
-                        implicitWidth: parent.modelData.focused ? root.getWsSize() * 2.5 : 0
-                        implicitHeight: implicitWidth
-
-                        radius: implicitHeight / 2
-
-                        opacity: 0.5
+                        onClicked: {
+                            console.log("clicked");
+                            Hyprland.dispatch(`hl.dsp.focus({ workspace = ${ws.modelData.id} })`);
+                        }
                     }
+
+                    // NumberAnimation
+                    Layout.alignment: Qt.AlignCenter
+                    Layout.preferredWidth: root.getWsSize() * (ws.focused ? 1 : 0.6)
+                    Layout.preferredHeight: root.getWsSize() * (ws.focused ? 1 : 0.5)
                 }
             }
         }

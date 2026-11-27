@@ -4,6 +4,7 @@ import qs.common.model
 Palette {
     base: alabasterPink
     mantle: whiteRoseDust
+    primaryLight: bubblegumPink
     primary: carnationPink
     surface0: softOrchidTint
 
