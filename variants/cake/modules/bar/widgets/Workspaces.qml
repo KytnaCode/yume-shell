@@ -47,12 +47,12 @@ Rectangle {
             anchors.fill: parent
 
             Repeater {
-                model: Hyprland.workspaces.values
+                model: root.workspaces
 
                 delegate: Rectangle {
                     id: ws
 
-                    required property HyprlandWorkspace modelData
+                    required property Workspace modelData
 
                     property bool focused: modelData.focused
 
@@ -74,8 +74,7 @@ Rectangle {
                         height: root.getWsSize()
 
                         onClicked: {
-                            console.log("clicked");
-                            Hyprland.dispatch(`hl.dsp.focus({ workspace = ${ws.modelData.id} })`);
+                            Hyprland.dispatch(`hl.dsp.focus({ workspace = ${ws.modelData.number} })`);
                         }
                     }
 

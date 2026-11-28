@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 import qs.common.model
+import qs.common.components
 
 //! \qmltype HyprlandService
 //! \brief Provides functions to interact with hyprland.
@@ -12,25 +13,18 @@ Singleton {
 
     //! \qmlproperty Workspace HyprlandService::workspaces
     //! \brief An WM agnostic list of workspaces.
-    readonly property list<Workspace> workspaces: internal.workspaces
+    readonly property var workspaces: wsMapper.values
 
-    QtObject {
-        id: internal
+    Mapper {
+        id: wsMapper
 
-        function getComponent() {
-            const module = "qs.common.model";
-            const type = "Workspace";
+        model: Hyprland.workspaces.values
 
-            return Qt.createComponent(module, type, root);
-        }
+        Workspace {
+            property HyprlandWorkspace modelData
 
-        readonly property Component ws: getComponent()
-
-        property list<Workspace> workspaces: {
-            return Hyprland.workspaces.values.map(w => ws.createObject(root, {
-                    focused: w.id === Hyprland.focusedWorkspace.id,
-                    number: w.id
-                }));
+            focused: modelData.focused
+            number: modelData.id
         }
     }
 }
