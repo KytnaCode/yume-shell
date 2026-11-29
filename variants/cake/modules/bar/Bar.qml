@@ -44,6 +44,7 @@ PanelWindow { // qmllint disable uncreatable-type
 
         ThreeSlotRowLayout {
             slotCenter: W.Workspaces {}
+            slotRight: W.Clock {}
         }
     }
 }
