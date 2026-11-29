@@ -22,6 +22,7 @@ RowLayout {
 
     Slot {
         child: root.slotLeft
+        implicitWidth: Math.max(child?.implicitWidth ?? 0, root.slotRight?.implicitWidth ?? 0)
     }
 
     Slot {
@@ -30,6 +31,7 @@ RowLayout {
 
     Slot {
         child: root.slotRight
+        implicitWidth: Math.max(child?.implicitWidth ?? 0, root.slotLeft?.implicitWidth ?? 0)
     }
 
     component Slot: Rectangle {
