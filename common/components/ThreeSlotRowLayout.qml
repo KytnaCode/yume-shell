@@ -27,6 +27,7 @@ RowLayout {
 
     Slot {
         child: root.slotCenter
+        Layout.horizontalStretchFactor: 1
     }
 
     Slot {
