@@ -18,7 +18,11 @@ PanelWindow { // qmllint disable uncreatable-type
 
     //! \qmlproperty real Bar::margin
     //! \brief Border margins.
-    property real margin: 5
+    property real vMargin: 5
+
+    //! \qmlproperty real Bar::margin
+    //! \brief Border margins.
+    property real hMargin: 15
 
     implicitHeight: 30
 
@@ -33,10 +37,10 @@ PanelWindow { // qmllint disable uncreatable-type
     Item {
         id: content
 
-        implicitWidth: root.width - root.margin * 2
-        implicitHeight: root.height - root.margin * 2
-        x: root.margin
-        y: root.margin
+        implicitWidth: root.width - root.hMargin * 2
+        implicitHeight: root.height - root.vMargin * 2
+        x: root.hMargin
+        y: root.vMargin
 
         ThreeSlotRowLayout {
             slotCenter: W.Workspaces {}
