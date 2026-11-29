@@ -6,8 +6,9 @@ Scope {
 
     Border {
         topMargin: bar.implicitHeight
-        borderThickness: 10
-        borderRounding: 10
+        borderThickness: 0
+        borderRounding: 16
+        borderless: true // Perserve topbar rounding.
     }
 
     Bar {

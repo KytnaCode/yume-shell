@@ -31,6 +31,8 @@ PanelWindow { // qmllint disable uncreatable-type
     //! \brief Border radius.
     required property real borderRounding
 
+    property bool borderless: false
+
     QtObject {
         id: internal
 
@@ -78,9 +80,13 @@ PanelWindow { // qmllint disable uncreatable-type
 
         Rectangle {
             anchors.fill: parent
-            anchors.margins: root.borderThickness
+
+            anchors.margins: root.borderless ? undefined : root.borderThickness
+
             anchors.topMargin: internal.topMargin
-            radius: root.borderRounding
+            radius: root.borderless ? undefined : root.borderRounding
+            topRightRadius: root.borderRounding
+            topLeftRadius: root.borderRounding
         }
     }
 }
