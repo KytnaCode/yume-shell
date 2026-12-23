@@ -5,12 +5,16 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
+import qs.variants.cake as CAKE
+
 /*!
  * \qmltype Config
  * \brief Load configuration for all variants.
 */
 Singleton {
     id: root
+
+    property alias cake: json.cake
 
     FileView {
         id: file
@@ -46,6 +50,10 @@ Singleton {
         // when changes are made to properties in the adapter, save them
         onAdapterUpdated: writeAdapter()
 
-        JsonAdapter {} // qmllint disable unresolved-type
+        JsonAdapter { // qmllint disable unresolved-type
+            id: json
+
+            property CAKE.Config cake: CAKE.Config {}
+        }
     }
 }
