@@ -25,7 +25,7 @@ Singleton {
         property int configIndex: 0
 
         // qmllint disable missing-property
-        path: Quickshell.env("YUME_SHELL_DEV") == null ? Paths.configPaths[configIndex] : `${Quickshell.shellDir}/config.json`
+        path: Quickshell.env("YUME_SHELL_DEV") == null ? Paths.configPaths[configIndex] : `${Quickshell.shellDir}/config.local.json`
 
         watchChanges: true
         onFileChanged: reload()
