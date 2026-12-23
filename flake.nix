@@ -41,5 +41,18 @@
             ];
         };
     });
+
+    quickshellConfigs = rec {
+      default = yume;
+
+      yume = nixpkgs.lib.fileset.toSource {
+        root = ./.;
+        fileset = nixpkgs.lib.fileset.unions [
+          ./common
+          ./variants
+          ./shell.qml
+        ];
+      };
+    };
   };
 }
