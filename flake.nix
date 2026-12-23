@@ -24,14 +24,12 @@
   in {
     devShells = eachSystem (system: pkgs: {
       default = let
-        qtEnv = with pkgs.qt6;
-          env "qt-custom-${qtbase.version}" [
-            qtdeclarative
-            qt5compat
-            qtsvg
-            qtpositioning
-            qtbase
-          ];
+        qs = quickshell.packages.${system}.default.withModules (with pkgs.qt6Packages; [
+          qt5compat
+          qtsvg
+          qtmultimedia
+          qtimageformats
+        ]);
       in
         pkgs.mkShellNoCC {
           buildInputs =
@@ -39,8 +37,7 @@
               gnumake
             ])
             ++ [
-              qtEnv
-              quickshell.packages.${system}.default
+              qs
             ];
         };
     });
